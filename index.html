@@ -151,6 +151,7 @@
     }
 
     @media(max-width:768px){
+
       .question{
         font-size:22px;
       }
@@ -158,6 +159,7 @@
       .choice-btn{
         font-size:16px;
       }
+
     }
   </style>
 </head>
@@ -171,6 +173,7 @@
 <div class="container">
 
   <div class="start-box" id="startBox">
+
     <h2>問題数を選択</h2>
 
     <select id="questionCount">
@@ -182,15 +185,19 @@
     <br>
 
     <button onclick="startQuiz()">クイズ開始</button>
+
   </div>
 
   <div class="quiz-box" id="quizBox" style="display:none;">
+
     <div class="question-number" id="questionNumber"></div>
+
     <div class="question" id="question"></div>
 
     <div class="choices" id="choices"></div>
 
     <div class="score" id="score"></div>
+
   </div>
 
   <div class="result" id="result"></div>
@@ -223,139 +230,148 @@
 
 <script>
 
-const allQuestions = [
+const baseQuestions = [
 
-  {
-    question:"『increase』の意味は？",
-    choices:["減少する","増加する","閉じる","壊す"],
-    answer:1
-  },
+{
+question:"『increase』の意味は？",
+choices:["減少する","増加する","閉じる","壊す"],
+answer:1
+},
 
-  {
-    question:"『available』の意味は？",
-    choices:["利用可能な","危険な","遅い","暗い"],
-    answer:0
-  },
+{
+question:"『available』の意味は？",
+choices:["利用可能な","危険な","遅い","暗い"],
+answer:0
+},
 
-  {
-    question:"He ____ to the office yesterday.",
-    choices:["go","goes","went","gone"],
-    answer:2
-  },
+{
+question:"He ____ to the office yesterday.",
+choices:["go","goes","went","gone"],
+answer:2
+},
 
-  {
-    question:"『purchase』の意味は？",
-    choices:["購入する","売る","送る","壊す"],
-    answer:0
-  },
+{
+question:"『purchase』の意味は？",
+choices:["購入する","売る","送る","壊す"],
+answer:0
+},
 
-  {
-    question:"Please reply ____ Friday.",
-    choices:["at","on","by","to"],
-    answer:2
-  },
+{
+question:"Please reply ____ Friday.",
+choices:["at","on","by","to"],
+answer:2
+},
 
-  {
-    question:"『conference』の意味は？",
-    choices:["会議","空港","病院","契約"],
-    answer:0
-  },
+{
+question:"『conference』の意味は？",
+choices:["会議","空港","病院","契約"],
+answer:0
+},
 
-  {
-    question:"She is responsible ____ marketing.",
-    choices:["for","to","with","from"],
-    answer:0
-  },
+{
+question:"She is responsible ____ marketing.",
+choices:["for","to","with","from"],
+answer:0
+},
 
-  {
-    question:"『deadline』の意味は？",
-    choices:["締切","開始","成功","利益"],
-    answer:0
-  },
+{
+question:"『deadline』の意味は？",
+choices:["締切","開始","成功","利益"],
+answer:0
+},
 
-  {
-    question:"If it rains, we ____ cancel the event.",
-    choices:["must","might","can","should"],
-    answer:1
-  },
+{
+question:"If it rains, we ____ cancel the event.",
+choices:["must","might","can","should"],
+answer:1
+},
 
-  {
-    question:"『employee』の意味は？",
-    choices:["従業員","社長","客","投資家"],
-    answer:0
-  },
+{
+question:"『employee』の意味は？",
+choices:["従業員","社長","客","投資家"],
+answer:0
+},
 
-  {
-    question:"The report needs to be finished ____ noon.",
-    choices:["by","for","with","from"],
-    answer:0
-  },
+{
+question:"The report needs to be finished ____ noon.",
+choices:["by","for","with","from"],
+answer:0
+},
 
-  {
-    question:"『schedule』の意味は？",
-    choices:["予定","利益","輸送","倉庫"],
-    answer:0
-  },
+{
+question:"『schedule』の意味は？",
+choices:["予定","利益","輸送","倉庫"],
+answer:0
+},
 
-  {
-    question:"We are looking forward to ____ you.",
-    choices:["see","saw","seeing","seen"],
-    answer:2
-  },
+{
+question:"We are looking forward to ____ you.",
+choices:["see","saw","seeing","seen"],
+answer:2
+},
 
-  {
-    question:"『contract』の意味は？",
-    choices:["契約","広告","交通","部屋"],
-    answer:0
-  },
+{
+question:"『contract』の意味は？",
+choices:["契約","広告","交通","部屋"],
+answer:0
+},
 
-  {
-    question:"The meeting was canceled ____ the storm.",
-    choices:["because","because of","despite","during"],
-    answer:1
-  },
+{
+question:"The meeting was canceled ____ the storm.",
+choices:["because","because of","despite","during"],
+answer:1
+},
 
-  {
-    question:"『customer』の意味は？",
-    choices:["顧客","店員","銀行","技術"],
-    answer:0
-  },
+{
+question:"『customer』の意味は？",
+choices:["顧客","店員","銀行","技術"],
+answer:0
+},
 
-  {
-    question:"I will call you as soon as I ____ home.",
-    choices:["get","got","gets","getting"],
-    answer:0
-  },
+{
+question:"I will call you as soon as I ____ home.",
+choices:["get","got","gets","getting"],
+answer:0
+},
 
-  {
-    question:"『profit』の意味は？",
-    choices:["利益","失敗","交通","郵便"],
-    answer:0
-  },
+{
+question:"『profit』の意味は？",
+choices:["利益","失敗","交通","郵便"],
+answer:0
+},
 
-  {
-    question:"The new policy will take effect next month.",
-    choices:[
-      "新しい方針は来月施行される",
-      "新しい建物が完成する",
-      "会議が延期される",
-      "会社が閉鎖される"
-    ],
-    answer:0
-  },
+{
+question:"The new policy will take effect next month.",
+choices:[
+"新しい方針は来月施行される",
+"新しい建物が完成する",
+"会議が延期される",
+"会社が閉鎖される"
+],
+answer:0
+},
 
-  {
-    question:"『reservation』の意味は？",
-    choices:["予約","解雇","工場","出張"],
-    answer:0
-  }
+{
+question:"『reservation』の意味は？",
+choices:["予約","解雇","工場","出張"],
+answer:0
+}
 
 ];
 
-// 問題を200問相当に増やす
-while(allQuestions.length < 200){
-  const clone = {...allQuestions[Math.floor(Math.random()*20)]};
-  allQuestions.push(clone);
+const allQuestions = [];
+
+// 300問生成
+for(let i = 0; i < 300; i++){
+
+  const q = baseQuestions[i % baseQuestions.length];
+
+  allQuestions.push({
+    question:q.question,
+    choices:[...q.choices],
+    answer:q.answer
+  });
+
 }
 
 let quizQuestions = [];
@@ -363,10 +379,15 @@ let currentQuestion = 0;
 let score = 0;
 
 function shuffle(array){
+
   for(let i=array.length-1;i>0;i--){
+
     const j=Math.floor(Math.random()*(i+1));
+
     [array[i],array[j]]=[array[j],array[i]];
+
   }
+
 }
 
 function startQuiz(){
@@ -381,10 +402,13 @@ function startQuiz(){
   score = 0;
 
   document.getElementById("startBox").style.display="none";
+
   document.getElementById("quizBox").style.display="block";
+
   document.getElementById("result").innerHTML="";
 
   showQuestion();
+
 }
 
 function showQuestion(){
@@ -400,6 +424,7 @@ function showQuestion(){
     `スコア：${score}`;
 
   const choicesDiv = document.getElementById("choices");
+
   choicesDiv.innerHTML = "";
 
   q.choices.forEach((choice,index)=>{
@@ -407,12 +432,15 @@ function showQuestion(){
     const btn = document.createElement("button");
 
     btn.className = "choice-btn";
+
     btn.innerHTML = choice;
 
     btn.onclick = ()=>checkAnswer(index,btn);
 
     choicesDiv.appendChild(btn);
+
   });
+
 }
 
 function checkAnswer(selected,btn){
@@ -424,11 +452,17 @@ function checkAnswer(selected,btn){
   buttons.forEach(b=>b.disabled=true);
 
   if(selected === q.answer){
+
     btn.classList.add("correct");
+
     score++;
+
   }else{
+
     btn.classList.add("wrong");
+
     buttons[q.answer].classList.add("correct");
+
   }
 
   document.getElementById("score").innerHTML =
@@ -452,10 +486,13 @@ function checkAnswer(selected,btn){
       `;
 
     }else{
+
       showQuestion();
+
     }
 
   },1000);
+
 }
 
 </script>
